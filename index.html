@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="description" content="A crab-fishing game in VR. Set the pots, ride out the night, bring home the crab." />
+    <meta name="theme-color" content="#0a131e" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%2316273c'/%3E%3Cpath d='M8 7v18M23 7 9 17m5-3 10 11' fill='none' stroke='%23ffb02e' stroke-width='5'/%3E%3C/svg%3E" />
+    <title>King Tide</title>
+    <script>
+      // When the game's own scripts do not arrive, nobody else is there to say so.
+      const sayFailed = () => {
+        const enter = document.getElementById('enter-vr');
+        document.getElementById('cover').dataset.state = 'failed';
+        document.getElementById('say').textContent = 'Part of the game did not arrive. Check the connection, then try again.';
+        enter.textContent = 'Try again';
+        enter.setAttribute('aria-label', 'Try again');
+        enter.disabled = false;
+        enter.onclick = () => location.reload();
+      };
+      addEventListener(
+        'error',
+        ({ target }) => {
+          if (!(target instanceof HTMLScriptElement) || target.type !== 'module') return;
+          if (document.readyState === 'loading') addEventListener('DOMContentLoaded', sayFailed);
+          else sayFailed();
+        },
+        true,
+      );
+    </script>
+    <script type="module" crossorigin src="./assets/index-Cw2w5dHm.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-C0GY5TkD.css">
+    <link rel="preload" href="./assets/bfafa1fbf6/baked/boat.bin" as="fetch" crossorigin="">
+  </head>
+  <body>
+    <div id="scene-container"></div>
+    <main id="cover" data-state="loading">
+      <canvas id="steel" aria-hidden="true"></canvas>
+      <div class="sheet">
+        <h1><span>King</span> <span>Tide</span></h1>
+        <p class="line">Set the pots, ride out the night, bring home the crab.</p>
+        <button id="enter-vr" type="button" disabled>Enter VR</button>
+        <div class="mind" role="group" aria-labelledby="mind">
+          <p id="mind"><b>Warning:</b> lightning flashes, rolling sea.</p>
+          <label><input id="soft-lightning" type="checkbox" role="switch" autocomplete="off" disabled /> Soft lightning</label>
+          <label><input id="gentle-sea" type="checkbox" role="switch" autocomplete="off" disabled /> Gentle sea</label>
+        </div>
+        <button id="try-flat" type="button" hidden>Try it with mouse and keyboard</button>
+        <p id="say" role="status">Casting off&hellip;</p>
+        <details>
+          <summary>Controls and comfort</summary>
+          <div class="help">
+            <h2>In the headset</h2>
+            <dl>
+              <dt>Grip</dt>
+              <dd>take hold of a pot, a line, a lever, a crab; let go to drop or throw</dd>
+              <dt>Left stick</dt>
+              <dd>walk; press it to go back to the work spot</dd>
+              <dt>Right stick</dt>
+              <dd>turn</dd>
+              <dt>Menu board</dt>
+              <dd>press its buttons with a finger, or point and pull the trigger</dd>
+              <dt>Bare hands</dt>
+              <dd>make a fist or pinch to take hold</dd>
+              <dt>Change jobs</dt>
+              <dd>pull the handle of the wheelhouse door</dd>
+            </dl>
+            <div id="flat-keys" hidden>
+              <h2>Mouse and keyboard</h2>
+              <dl></dl>
+            </div>
+            <h2>Comfort</h2>
+            <p>
+              The deck stays still under your feet and the sea does the moving. If it is still too much, open
+              <b>Comfort and sound</b> on the board to the right of the wheelhouse door: less boat motion, smooth or stepped
+              turning, darker edges while you walk, softer lightning, subtitles, and your height for playing in a chair.
+            </p>
+            <p>Clear an arm's length all round before you start. You will be throwing things.</p>
+          </div>
+        </details>
+        <p class="credit">
+          Boat, sky and sea after
+          <a href="https://github.com/Bechir-Lahoueg/Coastliner-NabeulEdition" target="_blank" rel="noreferrer">Coastliner: Nabeul Edition</a>
+          by Bechir Lahoueg, itself based on Storm Passage.
+        </p>
+      </div>
+    </main>
+    <noscript><p class="noscript">King Tide needs JavaScript.</p></noscript>
+  </body>
+</html>
